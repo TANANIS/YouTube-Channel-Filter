@@ -1,0 +1,62 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Channel Filter",
+  "description": "在 YouTube 影片卡片上封鎖頻道，於本機管理清單。",
+  "version": "1.1.0",
+  "permissions": [
+    "storage"
+  ],
+  "background": {
+    "service_worker": "worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/filter-16.png",
+      "32": "icons/filter-32.png",
+      "48": "icons/filter-48.png",
+      "128": "icons/filter-128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "bridge.js"
+      ],
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "css": [
+        "cards.css"
+      ],
+      "js": [
+        "start.js"
+      ]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "cards.js",
+        "identity.js",
+        "ui.js"
+      ],
+      "matches": [
+        "https://www.youtube.com/*"
+      ]
+    }
+  ],
+  "icons": {
+    "16": "icons/filter-16.png",
+    "32": "icons/filter-32.png",
+    "48": "icons/filter-48.png",
+    "128": "icons/filter-128.png"
+  }
+}
