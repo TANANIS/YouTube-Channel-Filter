@@ -18,7 +18,10 @@ function merge(rows, c, live) {
   if (existing || promote) {
     if (promote) {
       Object.assign(temp,{channelId:c.channelId,displayName:c.displayName||temp.displayName});
-      if (existing) rows.splice(rows.indexOf(temp),1);
+      if (existing) {
+        if(temp.lookedUpVideos) existing.lookedUpVideos=[...new Set([...(existing.lookedUpVideos||[]),...temp.lookedUpVideos])];
+        rows.splice(rows.indexOf(temp),1);
+      }
     }
     if (existing && live && c.channelId) {
       existing.handle = c.handle || existing.handle;
@@ -36,7 +39,7 @@ export function repository(storage) {
     const raw = (await storage.get('blocklist')).blocklist;
     const state = raw===undefined ? empty() : schema(raw);
     if (m.type==='get') return state;
-    if (m.type==='export') return {schemaVersion:state.schemaVersion,enabled:state.enabled,channels:state.channels.map(({token,...c})=>c)};
+    if (m.type==='export') return {schemaVersion:state.schemaVersion,enabled:state.enabled,channels:state.channels.map(({token,lookedUpVideos,...c})=>c)};
     const before = JSON.stringify(state);
     let result = {};
     if (m.type==='block' || m.type==='upgrade') {
@@ -46,6 +49,10 @@ export function repository(storage) {
       if (m.type==='block' || (c.channelId && c.handle && state.channels.some(r=>!r.channelId && r.handle===c.handle)
         && !state.channels.some(r=>r.channelId && r.handle===c.handle && r.channelId!==c.channelId))) {
         result.token = merge(state.channels,{...c,blockedAt:new Date().toISOString()},true);
+        if(m.type==='block' && typeof m.lookedUpVideo==='string' && /^[A-Za-z0-9_-]{11}$/.test(m.lookedUpVideo)) {
+          const row=state.channels.find(r=>c.channelId?r.channelId===c.channelId:!r.channelId && r.handle===c.handle);
+          row.lookedUpVideos=[...new Set([...(row.lookedUpVideos||[]),m.lookedUpVideo])];
+        }
       }
     } else if (m.type==='language' && ['zh-TW','en'].includes(m.value)) {
       state.language=m.value;
