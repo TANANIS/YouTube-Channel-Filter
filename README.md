@@ -1,31 +1,81 @@
-# YouTube Channel Filter 1.2.0
+# Ban This Channel for YouTube
 
-在 YouTube 桌面版影片縮圖上按一下禁止圖示，即可隱藏同頻道的推薦。封鎖清單由使用者手動建立，保存在目前瀏覽器設定檔。
+**Hate AI slop channels? Just block them.**
 
-## 安裝
+Block unwanted YouTube channels and hide their videos. No automatic AI detection, no tracking. You decide what you want to see.
 
-1. 將 YouTube-Channel-Filter 資料夾放在想長期保留的位置。使用 ZIP 時先解壓縮。
-2. Chrome 開啟 `chrome://extensions/`，Edge 開啟 `edge://extensions/`。
-3. 開啟「開發人員模式」，按「載入未封裝項目」，選取直接包含 manifest.json 的資料夾。
-4. 開啟或重新整理 YouTube 分頁。日後更新可在同一資料夾替換檔案，在擴充功能管理頁重新載入，再重新整理 YouTube。
+[繁體中文](#繁體中文) · [Privacy Policy](PRIVACY.md) · [Buy me a coffee](https://buymeacoffee.com/tananis)
 
-## 使用
+## Features
 
-- 影片清單可在該列的原生選單旁按禁止圖示；無選單時會顯示在縮圖或影片連結旁。首頁預覽開始播放時，禁止圖示會排在 YouTube 原生靜音、字幕按鈕下方。也可以用 Tab 聚焦按鈕，再按 Enter 或空白鍵。
-- 在播放頁，可從右側按讚與分享操作列選擇封鎖。Shorts 使用右側直列，全螢幕使用播放器右側控制列。請在顯示頻道名稱的確認視窗選擇「封鎖頻道」或「取消」；目前影片會繼續播放。
-- 封鎖成功後會隱藏目前及後續載入的同頻道卡片。左下角的「復原」保留五秒。
-- 從工具列開啟管理介面，可搜尋名稱或 Handle、解除封鎖，或暫停所有篩選。暫停會讓卡片恢復顯示並保留清單。
-- 「匯出 JSON」可備份清單。「匯入 JSON」會合併有效紀錄並顯示新增、重複及無效筆數。匯入保留目前設定檔的啟用狀態。
-- 若畫面提示無法辨識頻道，該次操作不會寫入清單。手動開啟頻道或影片仍可觀看。
+- Block channels directly from video cards, the watch page and Shorts.
+- Hide videos from blocked channels, including newly loaded recommendations.
+- Undo a block within five seconds.
+- Search, unblock, pause filtering, and import or export your blocklist as JSON.
+- English and Traditional Chinese interface.
+- Local storage. No account, analytics or developer-operated data collection server.
 
-管理介面的「語言」可切換繁體中文與 English，設定會儲存在本機並套用到已開啟的 YouTube 分頁。底部的「請我喝杯咖啡」會在新分頁開啟作者的贊助頁。
+## Screenshots
 
-## 適用範圍
+| Watch page | Shorts |
+| --- | --- |
+| ![Block button on the YouTube watch page](Chrome-Web-Store/01-watch.png) | ![Block button in YouTube Shorts](Chrome-Web-Store/02-shorts.png) |
 
-適用於 www.youtube.com 桌面版的首頁、播放頁、Shorts、搜尋、頻道影片、訂閱、觀看紀錄、播放清單，以及可辨識的影片連結與播放器片尾推薦。私人、刪除、缺少作者或 YouTube 改版後無法辨識的項目會保留。定位使用 CSS Anchor Positioning，建議以近期 Chromium 版本使用。實測瀏覽器與待驗收版型詳見 [驗收紀錄](ACCEPTANCE.md)。
+## Installation
 
-## 隱私與備份
+For manual installation in a recent version of Chrome or Edge:
 
-唯一擴充功能權限為 storage，用於本機設定與清單。程式只注入 www.youtube.com。當你主動點擊且頁面缺少作者時，會向 YouTube 的公開 oEmbed 端點查詢該支影片，不帶登入憑證。只有查詢後封鎖成功才會在該筆本機封鎖紀錄附上影片識別碼，解除時一併移除。同一設定檔的 YouTube 分頁共享清單。移除擴充功能前可先匯出 JSON。
+1. [Download the repository ZIP](https://github.com/TANANIS/YouTube-Channel-Filter/archive/refs/heads/main.zip) and extract it.
+2. Open `chrome://extensions/` (Chrome) or `edge://extensions/` (Edge).
+3. Enable Developer mode and choose **Load unpacked**.
+4. Select the `YouTube-Channel-Filter` folder containing `manifest.json`.
+5. Open or refresh YouTube.
 
-[架構與識別規則](ARCHITECTURE.md) · [驗收紀錄及測試方式](ACCEPTANCE.md) · [施工前反向檢查](TASK.md)
+The Chrome Web Store listing link will be added when it is publicly available.
+
+## How it works
+
+Click the block icon beside a video or in its player controls. When blocking the currently playing video, confirm the channel name first; playback continues. The extension hides identifiable video cards from that channel and does not ban accounts on YouTube itself or prevent direct navigation.
+
+Supports desktop YouTube home, search, watch pages, Shorts, channel videos, subscriptions, history and playlists where the channel can be reliably identified. Some layouts, including signed-in private history, have not been fully verified; see [test coverage](ACCEPTANCE.md).
+
+The blocklist and settings are stored in your browser profile. If necessary, a user-initiated blocking action may query YouTube's public oEmbed endpoint to identify a video owner. See the [Privacy Policy](PRIVACY.md) for details.
+
+---
+
+## 繁體中文
+
+**受夠 AI 垃圾頻道了？直接封鎖它們。**
+
+一鍵封鎖不喜歡的 YouTube 頻道，隱藏其影片。不自動辨識 AI 內容、不追蹤使用者，想看什麼由你自己決定。
+
+### 功能
+
+- 在影片卡片、播放頁及 Shorts 直接封鎖頻道。
+- 隱藏已封鎖頻道的影片，包含後續載入的推薦。
+- 封鎖後五秒內可復原。
+- 搜尋、解除封鎖、暫停篩選，以及匯入／匯出 JSON 封鎖清單。
+- 支援繁體中文及英文介面。
+- 本機儲存，無帳號系統、分析工具或開發者資料收集伺服器。
+
+### 安裝
+
+1. [下載專案 ZIP](https://github.com/TANANIS/YouTube-Channel-Filter/archive/refs/heads/main.zip) 並解壓縮。
+2. 開啟 Chrome 的 `chrome://extensions/` 或 Edge 的 `edge://extensions/`。
+3. 啟用開發人員模式，選擇「載入未封裝項目」。
+4. 選取含有 `manifest.json` 的 `YouTube-Channel-Filter` 資料夾。
+5. 開啟或重新整理 YouTube。
+
+Chrome 線上應用程式商店連結將於確認公開後補上。
+
+### 使用方式
+
+點擊影片旁或播放器控制列中的封鎖圖示。封鎖目前正在播放的影片時，須先確認頻道名稱，影片會繼續播放。此功能只會在本機隱藏可辨識的影片卡片，不會影響 YouTube 帳號，也不會阻止直接開啟影片。
+
+適用於桌面版 YouTube 首頁、搜尋、播放頁、Shorts、頻道影片、訂閱、觀看紀錄及播放清單等可可靠辨識頻道的項目。部分登入後的私人頁面版型尚未完整驗證，詳見[驗收紀錄](ACCEPTANCE.md)。
+
+封鎖清單及設定儲存在瀏覽器設定檔中。必要時，使用者主動封鎖的操作可能透過 YouTube 公開 oEmbed 端點辨識影片所屬頻道，詳見[隱私權政策](PRIVACY.md)。
+
+---
+
+[Architecture / 架構](ARCHITECTURE.md) · [Testing / 驗收紀錄](ACCEPTANCE.md) · [Original specification / 原始規格](TASK.md) · [Issues / 問題回報](https://github.com/TANANIS/YouTube-Channel-Filter/issues) · [Buy me a coffee / 請我喝杯咖啡](https://buymeacoffee.com/tananis)
