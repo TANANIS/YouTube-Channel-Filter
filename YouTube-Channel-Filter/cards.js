@@ -5,6 +5,15 @@ const rich='ytd-rich-item-renderer';
 const renderer='yt-lockup-view-model,ytd-compact-video-renderer,ytd-video-renderer,ytd-rich-grid-media,ytd-grid-video-renderer,ytd-reel-item-renderer,ytm-shorts-lockup-view-model,ytm-shorts-lockup-view-model-v2,ytd-playlist-video-renderer,ytd-playlist-panel-video-renderer,ytd-watch-card-compact-video-renderer,ytd-watch-metadata,ytd-reel-video-renderer,ytd-reel-video-renderer-cow';
 const loose='a[href^="/watch?"],a[href^="/shorts/"],a[href^="/live/"],a[href^="https://www.youtube.com/watch?"],a[href^="https://www.youtube.com/shorts/"]';
 const selector=rich+','+renderer+','+loose+',#movie_player';
+// Comments, chat and descriptive prose are not video browsing surfaces.
+const nonVideo='ytd-comments,#comments,ytd-comment-thread-renderer,ytd-comment-renderer,ytd-comment-view-model,yt-comment-view-model,yt-comment-thread-view-model,ytd-comment-replies-renderer,yt-comment-replies-renderer,ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-comments-section"],ytd-live-chat-frame,yt-live-chat-renderer,ytd-video-preview,#masthead-container,ytd-text-inline-expander,#description-inline-expander,#description,ytd-structured-description-content-renderer,ytd-video-description-transcript-section-renderer,ytd-transcript-renderer';
+const postProse='ytd-backstage-post-renderer,ytd-backstage-post-thread-renderer,yt-post-view-model,ytd-post-renderer';
+const videoLists='ytd-rich-grid-renderer,ytd-grid-renderer,ytd-playlist-video-list-renderer,ytd-playlist-panel-renderer,ytd-expanded-shelf-contents-renderer,ytd-horizontal-card-list-renderer,ytd-reel-shelf-renderer,ytd-watch-next-secondary-results-renderer,#related,ytd-item-section-renderer';
+const videoLinks='a#thumbnail,a#video-title,a#video-title-link,a.ytLockupViewModelContentImage,a.ytp-videowall-still,a.ytp-modern-videowall-still,a.ytp-ce-covering-overlay,a.ytp-suggestion-link';
+function isVideoLink(el) {
+  if(el.closest(postProse)) return false;
+  return el.matches(videoLinks) || !!el.closest(videoLists);
+}
 let anchorNumber=0;
 let clickedOwners=new Map();
 function videoKey(link) {
@@ -74,9 +83,9 @@ function playerVideo(el) {
   return video;
 }
 function adapter(card) {
-  if(card.closest('ytd-live-chat-frame,ytd-video-preview,#masthead-container')) return null;
+  if(card.closest(nonVideo)) return null;
   const el=card.matches(rich)?card.querySelector(renderer):card;
-  if(!el) return null;
+  if(!el || el.closest(nonVideo)) return null;
   if(el.id==='movie_player') {
     const compact=el.closest('ytd-miniplayer[active]') || location.pathname.startsWith('/embed/');
     if(!compact && !(document.fullscreenElement && el.closest('ytd-watch-flexy'))) return null;
@@ -98,6 +107,7 @@ function adapter(card) {
     return host && video?{el,video,host,active:true,short}:null;
   }
   const looseLink=el.matches('a');
+  if(looseLink && !isVideoLink(el)) return null;
   if(looseLink && el.closest('nav,ytd-guide-renderer,#movie_player .ytp-chrome-controls,ytd-playlist-header-renderer,yt-page-header-renderer,yt-page-header-view-model,ytd-playlist-sidebar-renderer,ytd-playlist-sidebar-primary-info-renderer,yt-collection-thumbnail-view-model,ytd-playlist-renderer,ytd-radio-renderer,yt-button-view-model,button-view-model,yt-button-shape')) return null;
   if(looseLink && (el.closest('a[aria-hidden="true"]') && !el.matches('.ytp-videowall-still')) ) return null;
   const thumb=looseLink?el:el.querySelector('ytd-thumbnail,a.ytLockupViewModelContentImage,a[href^="/shorts/"],#wc-endpoint,#thumbnail-container,a[href^="/watch?"]');
@@ -271,8 +281,8 @@ function enqueue(card) {
 }
 function discover(node) {
   if (!(node instanceof Element || node instanceof Document)) return;
-  if(node.matches?.(selector)) enqueue(root(node));
-  for(const el of node.querySelectorAll(selector)) enqueue(root(el));
+  if(node.matches?.(selector)) {if(known.has(node)) enqueue(node);enqueue(root(node))}
+  for(const el of node.querySelectorAll(selector)) {if(known.has(el)) enqueue(el);enqueue(root(el))}
 }
 function refresh() {
   if(confirmation && !enabled) confirmation.close();

@@ -5,7 +5,7 @@ const zh = {
   count:n=>'已封鎖 '+n+' 個頻道',empty:'尚未封鎖任何頻道',noMatches:'找不到符合的頻道',
   import:'匯入 JSON',export:'匯出 JSON',invalid:'匯入失敗，請檢查 JSON 格式與版本',
   imported:r=>'新增 '+r.added+' · 重複 '+r.duplicate+' · 無效 '+r.invalid,
-  unnamed:'未提供頻道名稱', title:'YouTube Channel Filter'
+  unnamed:'未提供頻道名稱', title:'Ban This Channel'
 };
 const en = {
   confirmTitle:n=>'Block '+n+'?',confirmDetail:'Videos from this channel will be hidden. The current video will keep playing.',cancel:'Cancel',shortBlock:'Block channel',already:'Channel blocked',language:'Language',coffee:'Buy me a coffee',block:'Block this channel',blocked:n=>'Blocked: '+n,
@@ -14,7 +14,7 @@ const en = {
   count:n=>n+' blocked '+(n===1?'channel':'channels'),empty:'No blocked channels yet',noMatches:'No matching channels',
   import:'Import JSON',export:'Export JSON',invalid:'Import failed. Check the JSON format and version.',
   imported:r=>'Added '+r.added+' · Duplicates '+r.duplicate+' · Invalid '+r.invalid,
-  unnamed:'Unnamed channel', title:'YouTube Channel Filter'
+  unnamed:'Unnamed channel', title:'Ban This Channel'
 };
 export let t=zh;
 export function setLanguage(language){t=language==='en'?en:zh}

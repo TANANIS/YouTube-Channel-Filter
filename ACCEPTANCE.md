@@ -62,3 +62,9 @@ Edge 桌面實站測試包含：播放頁右側操作列、Shorts 右側直列�
 隔離的觀看紀錄樣本使用真的 Edge 擴充功能、storage 與兩種影片列，驗證原生選單旁單擊、同頻道其他列隱藏、復原，以及獨立影片連結僅在主動點擊時解析作者、重新整理後保留。登入後的私人觀看紀錄、稍後觀看、迷你播放器、嵌入播放頁、片尾推薦的各種版型與 Chrome 本體仍待實機確認。無法取得可靠作者的項目不會寫入封鎖清單。
 
 額外重測命令：node tests/surfaces.cjs 與 node tests/playback-live.cjs。後者可附上已存在的截圖目錄，輸出 1280 × 800 PNG。商店截圖使用隔離設定檔的真實 YouTube 頁面，未登入私人帳號。
+
+## 1.2.2 video-surface scope
+
+Regression: node tests/video-scope.cjs verifies that comments (including timestamps, video links and nested mock video renderers), descriptions, live chat, community prose and unrelated standalone links receive no blocking controls or hidden markers, including dynamically inserted and relocated links. Valid video cards, list links and end-screen recommendations remain supported. Browser fixtures are not a substitute for signed-in YouTube live-layout verification.
+
+Theme regression: node tests/theme.cjs verifies light/dark YouTube action controls, fixed white player overlays, confirmation dialog and confirm-button contrast, live theme switching, and independent extension popup color schemes (including search, select, and import/export controls). Tested in isolated Edge browser fixtures.
